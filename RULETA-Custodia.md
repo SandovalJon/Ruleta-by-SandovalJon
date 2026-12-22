@@ -1,6 +1,6 @@
 # RULETA — Custodia del Proyecto
 
-> Última actualización: 2026-10-12 · Versión del documento: v1
+> Última actualización: 2026-12-21 · Versión del documento: v2
 
 ## Mapa del documento
 
@@ -24,14 +24,14 @@ Lectura por defecto: `7. MEMORIA` y este mapa. Las secciones `1`–`5` se abren 
 - Rutas principales: `index.html` (todo el cliente), `sw.js` (service worker), `manifest.json` (PWA), `test/smoke.js` (suite de humo), `firestore.rules`, `firestore.indexes.json`, `firebase.json`. Este documento: `RULETA-Custodia.md`.
 - Repo git y estado: `https://github.com/SandovalJon/Ruleta-by-SandovalJon.git`. Rama local `master`, remoto `origin/main` (no existe `origin/master`). `git status` limpio en el momento de la migración.
 - URLs: `https://sandovaljon.github.io/Ruleta-by-SandovalJon/`. Repositorio: `https://github.com/SandovalJon/Ruleta-by-SandovalJon`.
-- Versión del código: `12d9543` ("Quitar ImageDecoder del todo: solo Image.onload", 2026-10-04). La versión visible en la app es `v3.14.7` (`index.html`, línea 1133).
+- Versión del código: `12d9543` ("Quitar ImageDecoder del todo: solo Image.onload", 2026-10-04). La versión visible en la app es `v3.15.0` (badge `#versionBadge` en `index.html`, ahora con clase CSS `.version-badge` que se adapta al tema).
 - Fecha de la última versión del código: 2026-10-04.
 
 ## 2. ARQUITECTURA
 
 - Componentes: SPA de archivo único. Tres bloques `<script>` inline con dependencia de orden: el bloque 1 se ejecuta antes que el 3, así que no puede referenciar nada del bloque 3 durante la carga (solo en runtime). Estado y helpers como `t()` y `L` viven en el bloque 1; `tt()` y `U`, en el 3.
 - Cómo se conectan: Firebase aporta autenticación con Google y persistencia de sets en Firestore. Sin red, la ruleta local sigue funcionando; solo se pierden el login y los sets.
-- Entry points: `index.html`. Service worker con caché versionada (`ruleta-v49` en `sw.js`) que debe subirse en cada despliegue. `manifest.json` habilita la instalación como app.
+- Entry points: `index.html`. Service worker con caché versionada (`ruleta-v50` en `sw.js`) que debe subirse en cada despliegue. `manifest.json` habilita la instalación como app.
 - Flujos clave:
   1. El usuario sube hasta 500 imágenes por clic o arrastre; se redimensionan a miniatura de 64 px y completa de 512 px.
   2. La ruleta se dibuja en Canvas 2D de 512x512 con `requestAnimationFrame`.
@@ -113,6 +113,12 @@ Sin entradas archivadas todavía.
 - Ideas (no comprometidos): importar CSV, modo pantalla completa, modo pesos (todas listadas en la documentación heredada, ninguna comprometida).
 
 ## 8. VERSIONES
+
+- v2 | 2026-12-21 | Mejora integral pedida por Sando (Desi) | app: v3.15.0
+  - Agente: [Desi]
+  - Qué cambió: badge de versión visible de verdad (clase `.version-badge` con color del tema; antes era texto blanco al 35% casi invisible, peor en tema claro) y versión de la app de v3.14.7 a v3.15.0 (`index.html` y `package.json`). CSS: bloque `@media (prefers-reduced-motion: reduce)` que apaga las animaciones decorativas (el giro y el confeti ya lo respetaban en JS). Rendimiento: `preconnect` a `www.gstatic.com` para adelantar la carga de Firebase. PWA: caché del service worker a `ruleta-v50` y `background_color` del manifest a `#1a1a2e` (el fondo real del tema noche). Sin tocar lógica de sorteos, Firebase ni traducciones.
+  - Verificación: `node --check` sobre los 3 bloques inline, OK. La suite `npm test` no pudo correr en la VM de Desi (exige Chrome/Edge local y no hay); queda pendiente correrla en la PC de Sando. Despliegue verificado en vivo tras el push.
+  - Pendientes: correr `npm test` en un equipo con Chrome; el resto, igual que en v1.
 
 - v1 | 2026-10-12 | Migración Ruta B a documento único | código: 12d9543
   - Agente: [opencode-1]

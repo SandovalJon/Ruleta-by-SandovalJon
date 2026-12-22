@@ -17,6 +17,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Ruleta">
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <title>Ruleta de Imágenes</title>
@@ -1004,6 +1005,27 @@ canvas {
             background: var(--accent);
             color: #fff;
         }
+
+        .version-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 10px;
+            font-size: 0.78rem;
+            font-family: monospace;
+            color: var(--text-muted);
+            border: 1px solid var(--accent-soft-strong);
+            border-radius: 999px;
+        }
+
+        /* Movimiento reducido: sin animaciones CSS decorativas
+           (el giro y el confeti ya lo respetan en el JavaScript). */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1130,7 +1152,7 @@ canvas {
 
 <div class="footer" id="footerCredit">
 by <span>SandovalJon</span>
-                <div id="versionBadge" style="display:block;margin-top:8px;font-size:0.75rem;color:rgba(255,255,255,0.35);font-family:monospace;">v3.14.7</div>
+                <div id="versionBadge" class="version-badge">v3.15.0</div>
     </div>
 
     <script>
